@@ -20,7 +20,7 @@ For example: if we have a 3 x 3 black and white image pixel we effectively have 
     <td style="border: 1px solid; text-align: center">0</td>
     <td rowspan=3> corresponding to --> </td>
     <td rowspan=3> 
-            <div><img src="3x3pixels_bw.png" style="width: 50px; 
+            <div><img src="3x3pixels_bw.png" style="width: 100px; 
             image-rendering: pixelated;" alt="3x3 color image"/> </td>
   </tr>
    <tr>
@@ -44,7 +44,7 @@ When we have color images, we actually store the blue, green, and red values in 
     <td style="border: 1px solid; text-align: center">0, 0, 255</td>
     <td rowspan=3>  --> </td>
     <td rowspan=3> 
-            <img src="3x3pixels_color.png" style="height:50; 
+            <img src="3x3pixels_color.png" style="width:100; 
             image-rendering: pixelated;" alt="3x3 color image"/> 
     </td> 
   </tr>
@@ -148,6 +148,8 @@ The way this works is by creating an example of the "template" of the image you 
 
 This method may not work directly for images where the "target" in your image is rotated compared to your template image. To rectify this, you can rotate the template and try again. 
 
+![Template matching and rotated images](Template_matching_with_rotation.png)
+
 When trying to run this approach in a performant way, the crux is often setting adequate quality thresholds and rotation steps you wish search with, without causing too long search times. Downsizing the image and the template can be extremely good for speeding up the search, but may result in less accurate identification. 
 
 It is often suggested to run a quick preliminary search with a reduced resolution and accuracy that narrows down the search space, followed by a more thorough and higher quality search with only the identified locations cropped. 
@@ -155,7 +157,8 @@ It is often suggested to run a quick preliminary search with a reduced resolutio
 
 
 ### Storage and size
-The images are not often stored as the arrays, as they would require a lot of space. Instead clever tricks have been defined 
+Storing handling and processing images can take up a lot of space. Therefore it may be useful to know about common formats, and how they impact the quality of the data you end up storing.  
+The images are not often stored as the arrays, as they would require a lot of space. Instead clever tricks have been defined to reduce the amount of space needed for the images.
 Most common formats: 
     PNG: lossless compression
     JPG: lossy compression, level of loss settable, can be very good compression at little expense.  
